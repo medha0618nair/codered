@@ -1,0 +1,169 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║                                                                            ║
+║         🔐 FEDERATED LEARNING SYSTEM - START HERE                         ║
+║                                                                            ║
+║  Based on:                                                                 ║
+║  • Health-FedNet (Ali et al., 2025)                                       ║
+║  • Differential Privacy FL (Tayyeh & Al-Jumaili, 2024)                    ║
+║                                                                            ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+⚡ QUICKEST WAY TO RUN (Copy & Paste)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Open Terminal and paste:
+
+cd /Users/apple/Desktop/CODERED/federated_demo && /Users/apple/Desktop/CODERED/.venv/bin/python run_all.py
+
+That's it! ✨
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📊 THEN VIEW DASHBOARD (In a NEW Terminal)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+cd /Users/apple/Desktop/CODERED/federated_demo && /Users/apple/Desktop/CODERED/.venv/bin/streamlit run dashboard.py
+
+Opens at: http://localhost:8501
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📁 WHAT YOU HAVE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+MAIN FILES TO RUN:
+  ✓ run_all.py           ← All-in-one (RUN THIS!)
+  ✓ run_fl.sh            ← Shell script alternative
+  ✓ dashboard.py         ← Visualization (after running)
+
+REFERENCE FILES:
+  ✓ HOW_TO_RUN.txt       ← This quick reference
+  ✓ QUICKSTART.md        ← Quick start guide
+  ✓ SETUP_GUIDE.md       ← Detailed setup
+  ✓ README.md            ← Complete documentation
+
+MODULAR FILES (if you want to study):
+  ✓ fed_main.py          ← Original orchestration
+  ✓ client.py            ← Client implementation
+  ✓ server.py            ← Server with aggregation
+  ✓ model.py             ← Neural network
+  ✓ dp_utils.py          ← Privacy utilities
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🎯 WHAT HAPPENS WHEN YOU RUN
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Generates 6,000 synthetic training data points
+2. Creates 3 clients with non-IID data splits
+3. Initializes PyTorch neural network (784→128→64→10)
+4. Sets up differential privacy with:
+   • Gradient clipping (norm ≤ C)
+   • Gaussian noise (σ = √(2ln(1.25/δ)) × C / ε)
+5. Runs 5 federated learning rounds:
+   ├─ Clients train locally
+   ├─ Clients apply differential privacy
+   ├─ Clients evaluate locally
+   ├─ Server aggregates with adaptive weighting
+   └─ Server evaluates global model
+6. Saves results to fl_history.json
+7. Displays final metrics
+
+⏱️ Time: ~2-3 minutes on CPU
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔧 CUSTOMIZE PARAMETERS (Optional)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Edit run_all.py (bottom of file, line ~450):
+
+    main(
+        num_rounds=5,          # Change to 10 for longer training
+        num_clients=3,         # Change to 5 for more clients
+        epsilon=1.0,           # Lower = more privacy, worse accuracy
+        clipping_norm=1.0,     # Gradient clipping threshold
+        batch_size=32          # Training batch size
+    )
+
+Then save and re-run:
+    /Users/apple/Desktop/CODERED/.venv/bin/python run_all.py
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔐 FEATURES INCLUDED
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+DIFFERENTIAL PRIVACY:
+  ✓ Gradient clipping: ||g|| ≤ C
+  ✓ Gaussian noise addition: σ = √(2ln(1.25/δ)) × C / ε
+  ✓ Privacy budget (ε, δ) configuration
+  ✓ Per-client noise calibration
+
+FEDERATED LEARNING:
+  ✓ Local training on clients
+  ✓ Non-IID data simulation
+  ✓ Privacy-preserving updates
+  ✓ Server aggregation
+  ✓ Global model distribution
+
+ADAPTIVE AGGREGATION:
+  ✓ Quality-based weighting
+  ✓ Softmax normalization: w_i = exp(accuracy_i) / Σ exp(accuracy_j)
+  ✓ Weighted averaging
+  ✓ Better clients contribute more
+
+MONITORING:
+  ✓ Per-round accuracy tracking
+  ✓ Client performance metrics
+  ✓ Adaptive weights visualization
+  ✓ Global model evaluation
+  ✓ Results export (JSON)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📚 RESEARCH PAPERS IMPLEMENTED
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Health-FedNet (Ali et al., 2025)
+   • Adaptive node weighting mechanism
+   • Quality-based aggregation
+   → Implemented: FederatedServer.compute_adaptive_weights()
+
+2. Differential Privacy in FL (Tayyeh & Al-Jumaili, 2024)
+   • Gradient clipping
+   • Gaussian noise calibration
+   • Non-IID handling
+   → Implemented: DifferentialPrivacyMechanism class
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+❓ TROUBLESHOOTING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Q: "python: command not found"
+A: Use full path:
+   /Users/apple/Desktop/CODERED/.venv/bin/python run_all.py
+
+Q: "ModuleNotFoundError: No module named 'torch'"
+A: Install dependencies:
+   /Users/apple/Desktop/CODERED/.venv/bin/python -m pip install torch
+
+Q: Dashboard shows no data
+A: Make sure you ran federated learning FIRST
+   Dashboard reads from fl_history.json (auto-generated)
+
+Q: How do I modify parameters?
+A: Edit run_all.py at the bottom, save, re-run
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+✨ READY TO GO!
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Simply copy and paste:
+
+cd /Users/apple/Desktop/CODERED/federated_demo && /Users/apple/Desktop/CODERED/.venv/bin/python run_all.py
+
+That's all! Everything is set up and ready to run. 🚀
+
+Questions? Check:
+  • HOW_TO_RUN.txt  - Quick commands
+  • QUICKSTART.md   - Fast reference
+  • SETUP_GUIDE.md  - Detailed guide
+  • README.md       - Full documentation
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
